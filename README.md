@@ -1,27 +1,44 @@
-# 📄 MarkItDown - AI File to Markdown
+<div align="center">
+
+# 📄 MarkItDown — AI File to Markdown
+
+![Hero banner — illustration](assets/hero-banner.webp)
+
+![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue?logo=googlechrome&logoColor=white)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)
+![Version](https://img.shields.io/badge/Version-1.4.3-blue)
+![JavaScript](https://img.shields.io/badge/JavaScript-100%25-yellow?logo=javascript&logoColor=white)
+![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-brightgreen)
 
 > Convert files to Markdown before sending to AI chat — **save ~90% tokens**, keep full context.
 
-![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-blue)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+> فایل‌ها را پیش از ارسال به چت هوش مصنوعی به مارک‌داون تبدیل کنید — حدود ۹۰٪ توکن کمتر، با حفظ کامل محتوا.
+
+> Dateien vor dem Senden an den KI-Chat in Markdown umwandeln — ca. 90 % Tokens sparen, vollen Kontext behalten.
+
+</div>
+
+---
 
 ## ✨ Features
 
-- **Drop & Convert**: Drag any file onto the chat interface
-- **Live Preview**: See the markdown before sending
-- **Token Counter**: Shows estimated tokens saved
-- **One-Click Insert**: Inject markdown directly into chat input
-- **Dark/Light Theme**: Matches your AI platform
+- **Drop & Convert** — Drag any file onto the chat interface
+- **Live Preview** — See the markdown before sending
+- **Token Counter** — Shows estimated tokens saved
+- **One-Click Insert** — Inject markdown directly into chat input
+- **OCR for Scanned Files** — Scanned PDFs and images are read with Tesseract.js (fully vendored, works offline)
+- **100% Local & Private** — Conversion happens in your browser; files are never uploaded anywhere
+- **Dark/Light Theme** — Matches your AI platform
 
 ## 📁 Supported Formats
 
 | Format | Extension | Library |
 |--------|-----------|---------|
-| PDF | `.pdf` | PDF.js |
+| PDF | `.pdf` | PDF.js (text + OCR fallback for scanned pages) |
 | Word | `.docx` | Mammoth.js |
 | Excel | `.xlsx`, `.xls` | SheetJS |
 | PowerPoint | `.pptx` | XML Parser |
+| Images (OCR) | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.bmp`, `.tiff` | Tesseract.js |
 | CSV | `.csv` | Native |
 | Text | `.txt`, `.md`, `.json`, etc. | Native |
 
@@ -35,7 +52,28 @@
 - ✅ [Poe](https://poe.com)
 - ✅ [HuggingFace Chat](https://huggingface.co/chat)
 
+## 💡 How It Works
+
+![How it works — illustration](assets/how-it-works.webp)
+
+*Illustration of the workflow — not a screenshot.*
+
+1. Open any AI chat (ChatGPT, Claude, etc.)
+2. Click the **📄** floating button (bottom-right)
+3. Drop or select a file
+4. Preview the converted markdown
+5. Click **⚡ Insert to Chat** — done!
+
 ## 🚀 Installation
+
+### From Release (Recommended)
+
+1. Download the latest `.zip` from [Releases](https://github.com/Arefmtl/markitdown-extension/releases) (latest: v1.4.3)
+2. Unzip it
+3. Open Chrome → `chrome://extensions`
+4. Enable **Developer mode** (top right)
+5. Click **Load unpacked** → Select the extracted folder
+6. The 📄 button will appear on supported AI chat pages
 
 ### From Source (Developer Mode)
 
@@ -43,27 +81,10 @@
    ```bash
    git clone https://github.com/Arefmtl/markitdown-extension.git
    ```
-
 2. Open Chrome → `chrome://extensions`
-
 3. Enable **Developer mode** (top right)
-
 4. Click **Load unpacked** → Select the `markitdown-extension` folder
-
 5. The 📄 button will appear on supported AI chat pages
-
-### From Release
-
-1. Download the latest `.crx` or `.zip` from [Releases](https://github.com/Arefmtl/markitdown-extension/releases)
-2. Follow steps 2-5 above
-
-## 💡 How It Works
-
-1. Open any AI chat (ChatGPT, Claude, etc.)
-2. Click the **📄** floating button (bottom-right)
-3. Drop or select a file
-4. Preview the converted markdown
-5. Click **⚡ Insert to Chat** — done!
 
 ## 📊 Token Savings
 
@@ -80,11 +101,30 @@
 - **PDF.js** — PDF text extraction
 - **Mammoth.js** — DOCX to HTML/Markdown
 - **SheetJS** — Excel to CSV/Markdown
+- **Tesseract.js** — OCR for scanned PDFs and images (vendored, offline)
 - **Pure CSS** — No framework dependencies
+
+## 📁 Project Structure
+
+```
+markitdown-extension/
+├── manifest.json       # Manifest V3 config (v1.4.3)
+├── background.js       # Service worker
+├── content.js          # Floating button + file handling + OCR
+├── content.css         # Floating button styles
+├── converter.html      # Converter page
+├── converter.js        # Conversion logic
+├── popup.html          # Extension popup
+├── popup.js            # Popup logic
+├── build-crx.js        # Packaging script
+├── icons/              # Extension icons (16/48/128)
+├── lib/                # Vendored libraries (PDF.js, Mammoth, SheetJS, Tesseract)
+└── docs/               # Update feed + packaged zip
+```
 
 ## 📝 License
 
-MIT License - feel free to use and modify.
+> ⚠️ This repository currently ships **without a LICENSE file**, so the code is all rights reserved by default. The previous README said "MIT" — to make that official, add a `LICENSE` file with the MIT text.
 
 ## 🤝 Contributing
 
